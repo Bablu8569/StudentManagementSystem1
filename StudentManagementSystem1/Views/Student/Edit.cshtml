@@ -1,0 +1,526 @@
+﻿@using StudentManagementSystem.ViewModels
+@model StudentViewModel
+
+@{
+    ViewData["Title"] = "Edit Student";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewData["Title"]</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            padding: 30px 15px;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #0d6efd;
+            font-weight: bold;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 15px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+            .form-control:focus,
+            .form-select:focus {
+                border-color: #0d6efd;
+                box-shadow: none;
+            }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 5px;
+        }
+
+            .radio-group div,
+            .checkbox-group div {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+        .percentage-box {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .button-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn-update {
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-back {
+            padding: 10px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .text-danger {
+            font-size: 14px;
+        }
+
+        .section-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="form-container">
+
+            <h2 class="form-title">
+
+                Edit Student
+
+            </h2>
+
+            <form method="post"
+                  action="/Student/Edit">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="Id"
+                       value="@Model.Student.Id" />
+
+                <!-- Basic Information -->
+                <div class="section-box">
+
+                    <div class="row">
+
+                        <!-- Name -->
+                        <div class="col-md-6 mb-3">
+
+                            <label for="Name"
+                                   class="form-label">
+
+                                Full Name
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="Name"
+                                   name="Name"
+                                   required
+                                   minlength="2"
+                                   maxlength="50"
+                                   placeholder="Enter full name"
+                                   value="@Model.Student?.Name">
+
+                            <span class="text-danger">
+
+                                @Html.ValidationMessage("Name")
+
+                            </span>
+
+                        </div>
+
+                        <!-- Age -->
+                        <div class="col-md-6 mb-3">
+
+                            <label for="Age"
+                                   class="form-label">
+
+                                Age
+
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="Age"
+                                   name="Age"
+                                   required
+                                   min="1"
+                                   max="120"
+                                   placeholder="Enter age"
+                                   value="@Model.Student?.Age">
+
+                            <span class="text-danger">
+
+                                @Html.ValidationMessage("Age")
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Course -->
+                        <div class="col-md-6 mb-3">
+
+                            <label for="Course"
+                                   class="form-label">
+
+                                Course
+
+                            </label>
+
+                            <select class="form-select"
+                                    id="Course"
+                                    name="Course"
+                                    required>
+
+                                <option value="">
+
+                                    Select Course
+
+                                </option>
+
+                                @foreach (var course in Model.AvailableCourses)
+                                {
+                                    <option value="@course"
+                                            selected="@(Model.Student?.Course == course)">
+
+                                        @course
+
+                                    </option>
+                                }
+
+                            </select>
+
+                            <span class="text-danger">
+
+                                @Html.ValidationMessage("Course")
+
+                            </span>
+
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6 mb-3">
+
+                            <label for="Email"
+                                   class="form-label">
+
+                                Email
+
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   id="Email"
+                                   name="Email"
+                                   required
+                                   placeholder="Enter email"
+                                   value="@Model.Student?.Email">
+
+                            <span class="text-danger">
+
+                                @Html.ValidationMessage("Email")
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <!-- Phone -->
+                        <div class="col-md-6 mb-3">
+
+                            <label for="PhoneNumber"
+                                   class="form-label">
+
+                                Phone Number
+
+                            </label>
+
+                            <input type="tel"
+                                   class="form-control"
+                                   id="PhoneNumber"
+                                   name="PhoneNumber"
+                                   required
+                                   maxlength="10"
+                                   placeholder="Enter phone number"
+                                   value="@Model.Student?.PhoneNumber">
+
+                            <span class="text-danger">
+
+                                @Html.ValidationMessage("PhoneNumber")
+
+                            </span>
+
+                        </div>
+
+                        <!-- DOB -->
+                        <div class="col-md-6 mb-3">
+
+                            <label for="DateOfBirth"
+                                   class="form-label">
+
+                                Date Of Birth
+
+                            </label>
+
+                            <input type="date"
+                                   class="form-control"
+                                   id="DateOfBirth"
+                                   name="DateOfBirth"
+                                   required
+                                   value="@(Model.Student?.DateOfBirth.ToString("yyyy-MM-dd"))">
+
+                            <span class="text-danger">
+
+                                @Html.ValidationMessage("DateOfBirth")
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Other Information -->
+                <div class="section-box">
+
+                    <!-- Gender -->
+                    <div class="mb-4">
+
+                        <label class="form-label">
+
+                            Gender
+
+                        </label>
+
+                        <div class="radio-group">
+
+                            @foreach (var gender in Model.Genders)
+                            {
+                                <div>
+
+                                    <input type="radio"
+                                           id="gender_@gender"
+                                           name="Gender"
+                                           value="@gender"
+                                           @(Model.Student?.Gender == gender ? "checked" : "")
+                                           required>
+
+                                    <label for="gender_@gender">
+
+                                        @gender
+
+                                    </label>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <!-- Hobbies -->
+                    <div class="mb-4">
+
+                        <label class="form-label">
+
+                            Hobbies
+
+                        </label>
+
+                        <div class="checkbox-group">
+
+                            @{
+                                var hobbiesList =
+                                Model.Student?.Hobbies?.Split(',')
+                                ?? new string[0];
+                            }
+
+                            @foreach (var hobby in Model.HobbyOptions)
+                            {
+                                <div>
+
+                                    <input type="checkbox"
+                                           id="hobby_@hobby"
+                                           name="Hobbies"
+                                           value="@hobby"
+                                           @(hobbiesList.Contains(hobby) ? "checked" : "")>
+
+                                    <label for="hobby_@hobby">
+
+                                        @hobby
+
+                                    </label>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <!-- Favorite Color -->
+                    <div class="mb-4">
+
+                        <label for="FavoriteColor"
+                               class="form-label">
+
+                            Favorite Color
+
+                        </label>
+
+                        <input type="color"
+                               class="form-control form-control-color"
+                               id="FavoriteColor"
+                               name="FavoriteColor"
+                               value="@Model.Student?.FavoriteColor">
+
+                    </div>
+
+                    <!-- Percentage -->
+                    <div class="mb-3">
+
+                        <label for="Percentage"
+                               class="form-label">
+
+                            Percentage
+
+                        </label>
+
+                        <input type="range"
+                               class="form-range"
+                               id="Percentage"
+                               name="Percentage"
+                               min="0"
+                               max="100"
+                               step="0.5"
+                               value="@(Model.Student?.Percentage ?? 0)"
+                               oninput="updatePercentageValue(this.value)">
+
+                        <div class="percentage-box">
+
+                            Selected Percentage :
+                            <span id="percentageValue">
+
+                                @(Model.Student?.Percentage ?? 0)
+
+                            </span> %
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-section">
+
+                    <button type="submit"
+                            class="btn btn-primary btn-update">
+
+                        Update
+
+                    </button>
+
+                    <a href="/Student/Index"
+                       class="btn btn-secondary btn-back">
+
+                        Back
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Script -->
+    <script>
+
+        function updatePercentageValue(value) {
+
+            document.getElementById('percentageValue').innerText = value;
+
+        }
+
+        // Checkbox Handling
+        document.querySelector('form').addEventListener('submit', function () {
+
+            var checkboxes =
+                document.querySelectorAll('input[name="Hobbies"]:checked');
+
+            var hobbyValues =
+                Array.from(checkboxes)
+                     .map(cb => cb.value)
+                     .join(',');
+
+            var hiddenInput =
+                document.createElement('input');
+
+            hiddenInput.type = 'hidden';
+
+            hiddenInput.name = 'Hobbies';
+
+            hiddenInput.value = hobbyValues;
+
+            this.appendChild(hiddenInput);
+
+        });
+
+    </script>
+
+</body>
+</html>
